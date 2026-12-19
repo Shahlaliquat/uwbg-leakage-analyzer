@@ -313,7 +313,7 @@ def analyze(path, outdir="results", window=10, n_boot=200):
             w, _ = best_model(Ed[i:i + window], ld[i:i + window])
             map_rows.append({"T_K": Tk, "E_MVcm": np.mean(Ed[i:i + window]) / 1e8,
                              "family": FAMILY[w]})
-    mp = pd.DataFrame(map_rows)
+    mp = pd.DataFrame(map_rows, columns=["T_K", "E_MVcm", "family"])
     mp.to_csv(os.path.join(outdir, "local_family_map.csv"), index=False)
 
     # ---- 3. Physical check: PF or Schottky? use the hottest curve, low field
