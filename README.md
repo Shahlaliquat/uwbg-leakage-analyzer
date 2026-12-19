@@ -1,15 +1,15 @@
 # Leakage-Mechanism Analyzer for Ultrawide-Bandgap Diodes
 
 A physics-based Python tool that identifies which reverse-leakage mechanism
-dominates in ultrawide-bandgap (UWBG) diodes, such as AlN Schottky and p-n diodes,
-at each temperature and electric field.
+dominates in ultrawide-bandgap (UWBG) diodes, such as AlN Schottky and p-n
+diodes, at each temperature and electric field.
 
 ## Why this matters
-In AlN and Ga2O3 power devices, reverse leakage limits performance. Papers usually
-fit each mechanism (Poole-Frenkel, trap-assisted tunneling, etc.) by hand, one
-curve at a time. Where two mechanisms overlap, this can bias the extracted trap
-energies. This tool fits **one physical model to all temperatures at once** and
-checks the result against physics.
+In AlN and Ga2O3 power devices, reverse leakage limits performance. Papers
+usually fit each mechanism (Poole-Frenkel, trap-assisted tunneling, etc.) by
+hand, one curve at a time. Where two mechanisms overlap, this can bias the
+extracted trap energies. This tool fits one physical model to all temperatures
+at once and checks the result against physics.
 
 ## What it does
 1. Converts reverse voltage to electric field using the depletion approximation
@@ -20,8 +20,12 @@ checks the result against physics.
 5. Physical check: the dielectric constant from the Poole-Frenkel slope must be
    close to the optical value of the material. This separates Poole-Frenkel from
    Schottky emission.
-6. Sensitivity analysis: how results depend on the ionized donor density, which is
-   uncertain in AlN because the Si donor is deep.
+6. Sensitivity analysis: how results depend on the ionized donor density, which
+   is uncertain in AlN because the Si donor is deep.
+7. TAT check: fits ln(J) vs 1/E data directly and extracts the trap energy.
+
+**Status:** the global PF + TAT fit is validated on synthetic data; testing on
+published temperature-dependent data (Fig. 4b of the paper below) is in progress.
 
 ## Validation on synthetic data (known answers)
 | Parameter | True | Recovered |
@@ -31,7 +35,6 @@ checks the result against physics.
 | TAT trap energy (eV) | 0.40 | 0.400 ± 0.000 |
 
 ## Results on published data
-
 Data digitized with WebPlotDigitizer from Fig. 4(c) of:
 H. Cao et al., "Impact of high-temperature Ohmic contact annealing process on
 AlN Schottky barrier diodes," Appl. Phys. Lett. 129, 011601 (2026).
@@ -52,21 +55,23 @@ AlN Schottky barrier diodes," Appl. Phys. Lett. 129, 011601 (2026).
 
 Run: `python analyzer.py --tat-check data/fig4c.csv --meff 0.4`
 
-## Limitations (read this)
+## Limitations
 - Data are digitized from published figures, so they carry digitizing error.
-- The electric field depends on the ionized donor density, which is not known exactly.
+- The electric field depends on the ionized donor density, which is not known
+  exactly.
 - The model includes only PF and TAT. Other mechanisms (variable-range hopping,
   Fowler-Nordheim) are checked only locally.
-- Material parameters (effective mass, permittivity) are taken from - The effective mass is assumed (m* = 0.4 m0); the paper does not state it.
-  Permittivity values are typical literature values for AlN..
+- The effective mass is assumed (m* = 0.4 m0); the paper does not state it.
+  Permittivity values are typical literature values for AlN.
 
 ## How to run
 ```
 pip install -r requirements.txt
-python analyzer.py --demo              # test on synthetic data
-python analyzer.py --data data/my_data.csv
+python analyzer.py --demo                                  # synthetic test
+python analyzer.py --tat-check data/fig4c.csv --meff 0.4   # TAT check
+python analyzer.py --data data/my_data.csv                 # full analysis
 ```
 
 ## Author
-Shahla Liaquat, BS Physics. Developed with AI assistance for coding; physics choices,
-data digitization, validation and interpretation by the author.
+Shahla Liaquat, BS Physics. Developed with AI assistance for coding; physics
+choices, data digitization, validation and interpretation by the author.
