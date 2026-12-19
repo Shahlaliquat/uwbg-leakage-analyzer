@@ -57,7 +57,8 @@ Run: `python analyzer.py --tat-check data/fig4c.csv --meff 0.4`
 - The electric field depends on the ionized donor density, which is not known exactly.
 - The model includes only PF and TAT. Other mechanisms (variable-range hopping,
   Fowler-Nordheim) are checked only locally.
-- Material parameters (effective mass, permittivity) are taken from [source].
+- Material parameters (effective mass, permittivity) are taken from - The effective mass is assumed (m* = 0.4 m0); the paper does not state it.
+  Permittivity values are typical literature values for AlN..
 
 ## How to run
 ```
