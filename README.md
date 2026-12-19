@@ -24,8 +24,9 @@ at once and checks the result against physics.
    is uncertain in AlN because the Si donor is deep.
 7. TAT check: fits ln(J) vs 1/E data directly and extracts the trap energy.
 
-**Status:** the global PF + TAT fit is validated on synthetic data; testing on
-published temperature-dependent data (Fig. 4b of the paper below) is in progress.
+**Status:** validated on synthetic data and on digitized Fig. 4(b) and 4(c)
+of Cao et al. (2026). The global PF + TAT model works below ~40 V; above that,
+another mechanism is needed.
 
 ## Validation on synthetic data (known answers)
 | Parameter | True | Recovered |
@@ -71,6 +72,25 @@ python analyzer.py --demo                                  # synthetic test
 python analyzer.py --tat-check data/fig4c.csv --meff 0.4   # TAT check
 python analyzer.py --data data/my_data.csv                 # full analysis
 ```
+
+### Fig. 4(b): temperature-dependent reverse current (BA-SBDs, 25/75/150 °C)
+
+Run: `python analyze_fig4b.py`
+
+1. **TAT confirmed.** In the 18-38 V region, the ln(J) vs 1/E slope is nearly
+   temperature independent: φt = 0.545, 0.515 and 0.541 eV at 25, 75 and 150 °C.
+2. **Field conversion inferred.** Matching Fig. 4(b) to Fig. 4(c) gives
+   V/E = 184 ± 3 nm, nearly constant: the paper used a linear field
+   (E ≈ V/184 nm), not the depletion formula. The paper does not state this.
+3. **Window dependence.** φt is 0.47 ± 0.02 eV (18-30 V) and 0.53 ± 0.02 eV
+   (18-38 V), consistent with the curvature seen in Fig. 4(c). Only 3-8 points
+   per temperature were available.
+4. **Model limit.** A global PF + TAT fit does not describe the data above
+   ~40 V (RMS 1.0 in ln J), and the PF parameters are unphysical. No evidence
+   of Poole-Frenkel emission was found; another effect (e.g. series resistance
+   or breakdown onset) dominates at high voltage.
+
+![TAT per temperature](results/fig4b_tat_per_temperature.png)
 
 ## Author
 Shahla Liaquat, BS Physics. Developed with AI assistance for coding; physics
