@@ -56,23 +56,6 @@ AlN Schottky barrier diodes," Appl. Phys. Lett. 129, 011601 (2026).
 
 Run: `python analyzer.py --tat-check data/fig4c.csv --meff 0.4`
 
-## Limitations
-- Data are digitized from published figures, so they carry digitizing error.
-- The electric field depends on the ionized donor density, which is not known
-  exactly.
-- The model includes only PF and TAT. Other mechanisms (variable-range hopping,
-  Fowler-Nordheim) are checked only locally.
-- The effective mass is assumed (m* = 0.4 m0); the paper does not state it.
-  Permittivity values are typical literature values for AlN.
-
-## How to run
-```
-pip install -r requirements.txt
-python analyzer.py --demo                                  # synthetic test
-python analyzer.py --tat-check data/fig4c.csv --meff 0.4   # TAT check
-python analyzer.py --data data/my_data.csv                 # full analysis
-```
-
 ### Fig. 4(b): temperature-dependent reverse current (BA-SBDs, 25/75/150 °C)
 
 Run: `python analyze_fig4b.py`
@@ -91,6 +74,24 @@ Run: `python analyze_fig4b.py`
    or breakdown onset) dominates at high voltage.
 
 ![TAT per temperature](results/fig4b_tat_per_temperature.png)
+
+## Limitations
+- Data are digitized from published figures, so they carry digitizing error.
+- The electric field depends on the ionized donor density, which is not known
+  exactly.
+- The model includes only PF and TAT. Other mechanisms (variable-range hopping,
+  Fowler-Nordheim) are checked only locally.
+- The effective mass is assumed (m* = 0.4 m0); the paper does not state it.
+  Permittivity values are typical literature values for AlN.
+- Fig. 4(b) analysis uses only 3-8 points per temperature in the low-voltage region.
+
+## How to run
+```
+pip install -r requirements.txt
+python analyzer.py --demo                                  # synthetic test
+python analyzer.py --tat-check data/fig4c.csv --meff 0.4   # TAT check
+python analyzer.py --data data/my_data.csv                 # full analysis
+```
 
 ## Author
 Shahla Liaquat, BS Physics. Developed with AI assistance for coding; physics
